@@ -36,14 +36,14 @@ Times are for the machine above.
 | `01_data.ipynb`: cleaning, ground-truth groups, dev/test split | `data/raw/questions.csv`                                                       | `questions.parquet`, `pairs.parquet`, 10% samples                      | about 1 min                                             |
 | `02_lsh.ipynb`: MinHash-LSH candidates                         | `questions.parquet`, `pairs.parquet`                                           | `lsh_candidates.parquet`                                               | about 6 min                                             |
 | `03_embeddings.ipynb`: embeddings and HNSW candidates          | `questions.parquet`, `pairs.parquet`, `lsh_candidates.parquet`                 | `embeddings.npy`, `emb_candidates.parquet`                             | about 10 min to encode the first time, then about 5 min |
-| `04_graph.ipynb`: similarity graph and clustering              | `questions.parquet`, `pairs.parquet`, both candidate files                     | `p4_sweep_dev.csv` (only with `RUN_SWEEP = True`)                      | about 3 min; about 35 min with `RUN_SWEEP = True` (\*)  |
-| `05_manual_check.ipynb`: manual check of 100 unlabelled pairs  | `questions.parquet`, `pairs.parquet`, both candidate files, `p4_sweep_dev.csv` | `manual_check.csv`, `manual_check_key.csv` (only if they do not exist) | about 1 min                                             |
+| `04_graph.ipynb`: similarity graph and clustering              | `questions.parquet`, `pairs.parquet`, both candidate files                     | `graph_sweep_dev.csv` (only with `RUN_SWEEP = True`)                      | about 3 min; about 35 min with `RUN_SWEEP = True` (\*)  |
+| `05_manual_check.ipynb`: manual check of 100 unlabelled pairs  | `questions.parquet`, `pairs.parquet`, both candidate files, `graph_sweep_dev.csv` | `manual_check.csv`, `manual_check_key.csv` (only if they do not exist) | about 1 min                                             |
 
 Notes:
 
 - Notebook 03 caches the embeddings in `data/processed/embeddings.npy`. They are encoded again only if the model or the list of questions changes.
 - Notebook 02 keeps up to 27 million candidate pairs in memory.
-- (\*) Notebook 04 was timed on a 2-core Linux machine, not the MacBook above. By default it reloads the parameter sweep from `data/processed/p4_sweep_dev.csv`. Set `RUN_SWEEP = True` to recompute it.
+- (\*) Notebook 04 was timed on a 2-core Linux machine, not the MacBook above. By default it reloads the parameter sweep from `data/processed/graph_sweep_dev.csv`. Set `RUN_SWEEP = True` to recompute it.
 - Notebook 05 rebuilds the final clusters of notebook 04 and draws 50 embedding only pairs and 50 Louvain transitive pairs. `manual_check.csv` holds the pairs with our hand labels. `manual_check_key.csv` says which method produced each pair. It was kept closed while labelling.
 - All tuning uses the `dev` split. The `test` split is used once, at the end of notebooks 02, 03 and 04, for the numbers in the report.
 
