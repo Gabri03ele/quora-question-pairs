@@ -33,18 +33,18 @@ def arrow(x0, y0, x1, y1, label=None):
 
 
 # Questions
-box(5, 9.2, 9.6, 1.1, "537,174 questions (normalised, deduplicated)")
+box(5, 9.2, 9.6, 1.1, "537,174 questions (normalised, de-duplicated)")
 # Two candidate generators
-box(2.45, 6.6, 4.7, 1.7, "MinHash-LSH (own)\nword sets, $k=96$, $(b,r)=(16,6)$", color="#dbe9f6", edge="#0072B2")
-box(7.55, 6.6, 4.7, 1.7, "Embeddings + HNSW (new)\nMiniLM, $K=50$, cosine $\\geq 0.70$", color="#fbe3d6", edge="#D55E00")
+box(2.45, 6.6, 4.7, 1.7, "MinHash-LSH\nlexical candidates", color="#dbe9f6", edge="#0072B2")
+box(7.55, 6.6, 4.7, 1.7, "Embeddings + HNSW\nsemantic candidates", color="#fbe3d6", edge="#D55E00")
 arrow(2.45, 8.65, 2.45, 7.45)
 arrow(7.55, 8.65, 7.55, 7.45)
 # Graph
-box(5, 3.75, 9.6, 1.5, "Candidate graph\nedges: Jaccard $\\geq 0.9$ or cosine $\\geq 0.75$")
-arrow(2.45, 5.75, 2.45, 4.5, "26.9M pairs")
-arrow(7.55, 5.75, 7.55, 4.5, "2.31M pairs")
+box(5, 3.75, 9.6, 1.5, "Candidate graph\nquestions as nodes, candidate pairs as edges")
+arrow(2.45, 5.75, 2.45, 4.5)
+arrow(7.55, 5.75, 7.55, 4.5)
 # Clustering
-box(5, 1.0, 9.6, 1.5, "Louvain clustering ($\\gamma=20$)\ngroups of duplicate questions")
+box(5, 1.0, 9.6, 1.5, "Louvain clustering\ngroups of duplicate questions")
 arrow(5, 3.0, 5, 1.75)
 
 fig.tight_layout(pad=0.1)
